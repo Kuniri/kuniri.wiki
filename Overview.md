@@ -25,5 +25,13 @@ hours discussing about architecture, and flexibility. Our goal, was finding a
 way for making easier to add a snippet of code responsible for handling one
 language, avoiding attach this behaviour to Kuniri. See the picture below:
 
-![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/overview.png "State machine")
+![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/overview.png "Overview")
+
+The picture illustrates the main idea of Kuniri, we have different paradigms
+and languages which can be fitted in a single point. After combining
+everything, it produces a standardized output.
+
+> We believe that many tools can be constructed using Kuniri as a base. For
+example, any tool for extract code metrics could use our parser for achieving
+many different languages.
 
