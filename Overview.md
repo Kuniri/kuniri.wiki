@@ -2,8 +2,28 @@
 
 ----
 
-> Thousands of applications care about some code characteristics, like code
-quality, documentation, weakness, and so forth. Unfortunately, many of these
-tools are focused only on some set of language. Furthermore, if someone want
-to improve some of this tools they have to put so much effort on it that
-discourage the work on the new features.
+> Thousands of applications have focused on code characteristics and behaviour,
+for example, we can easily find softwares for extracting code metrics related
+to quality, or weakness, or even for documentation. Unfortunately, many of
+those tools are focused on some set of languages, it means that, you have to
+put so a lot of effort on your new feature. This kind of difficulty, discourage
+the work on new features.
+
+> Kuniri aims to be a generic parser for extract code information of many
+different languages, and converge it to a standardized output. Moreover, this
+parser was designed to be easy and intuitive to add new languages underneath of
+Kuniri (at least, it was our original desire). One of the main characteristics
+of our project, is the parser oriented to the paradigms, instead of focusing
+on specific language. Currently the project has a state machine for handling
+"procedural", and "oriented object" paradigms. Besides, it is possible to add
+another state machine for handling another kind of state machines (for
+example, we want to create one parser for handling hardware description
+language).
+
+> Since of the beginning of this project, we invested (and still investing)
+hours discussing about architecture, and flexibility. Our goal, was finding a
+way for making easier to add a snippet of code responsible for handling one
+language, avoiding attach this behaviour to Kuniri. See the picture below:
+
+[overview]: https://github.com/rodrigosiqueira/kuniri/wiki/images/overview.png "Overview"
+
