@@ -24,7 +24,7 @@ language, avoiding attach this behaviour to Kuniri. See the picture below:
 
 ![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/overview.png "Overview")
 
-The picture illustrates the main idea of Kuniri, we have different paradigms
+> The picture illustrates the main idea of Kuniri, we have different paradigms
 and languages which can be fitted in a single point. After combining
 everything, it produces a standardized output.
 
