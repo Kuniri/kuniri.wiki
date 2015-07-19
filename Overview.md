@@ -1,6 +1,3 @@
-# Overview
-
-----
 
 > Thousands of applications have focused on code characteristics and behaviour,
 for example, we can easily find softwares for extracting code metrics related
