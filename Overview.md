@@ -25,5 +25,5 @@ hours discussing about architecture, and flexibility. Our goal, was finding a
 way for making easier to add a snippet of code responsible for handling one
 language, avoiding attach this behaviour to Kuniri. See the picture below:
 
-[overview]: https://github.com/rodrigosiqueira/kuniri/wiki/images/overview.png "Overview"
+![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/overview.png "State machine")
 
