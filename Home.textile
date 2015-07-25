@@ -1,1 +1,7 @@
 Welcome to the kuniri wiki!
+
+Here we are :smile:, in this place you can find any information about Kuniri 
+project. Here we have a dev and user documentation. Please, take a look at the
+Sidebar for seeing our content:
+
+<img src="https://github.com/rodrigosiqueira/kuniri/wiki/images/arrow_left.png" alt="See left" />

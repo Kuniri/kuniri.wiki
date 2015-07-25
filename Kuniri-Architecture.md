@@ -1,0 +1,301 @@
+
+> This section is focused on Kuniri architecture, our main objective here is
+make you comfortable enough to understand the way that our classes are related
+to each other. We are NOT interested on code details here, instead of it, we
+want to make you feel comfortable with the project and reduce the learning
+curve of understanding the code. We divided this section based on Kuniri
+modules, and at the end, we have a fast discussion about our architecture
+philosophy. :smile:
+
+# Container data
+
+> Our main goal with Kuniri was to create a generic scheme of a parser
+interface to easily accept many different languages, and converge it to a
+standardized output. By this reason, we need a structure to centralize and
+abstract the information. The picture below, shows the set of classes
+responsible for building our data information:
+
+![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/container_data.png "Container Data")
+
+> The basic idea behind our data structure, it was search all common elements
+between many languages. The set of class above, gives an illustration of how
+we have built it. If you think about "classes", what kind of element you can
+find inside it? Essentially, you can find: attributes, constructors, and
+methods (I know, that you can find other things, however, those are the basic
+elements for all oriented object languages). This idea was modeled in the
+"Container Data", look carefully at the image above and then go to
+"language/container_data" to inspect the code.
+
+> To make more clear, let's take a closer look at class "Class".
+
+![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/classData.png "Class data")
+
+> This class inherited from BasicData, which have two basic attributes: name
+and visibility. Additionally, it has information about methods, constructors
+and attributes. We tried to keep all code related to data, as much simple as
+possible. See the piece of code below:
+
+```ruby
+ ...
+ class ClassData < Languages::BasicData
+
+    public
+
+      attr_accessor :inheritances
+      attr_reader :attributes
+      attr_reader :methods
+      attr_reader :constructors
+
+      def initialize
+        @inheritances = [] 
+        @attributes = []
+        @methods = []
+        @constructors = []
+        @visibility = "public"
+      end
+
+      def add_attribute(pAttribute)
+        # Rememeber, attribute can be a list of AttributeData
+        pAttribute.each do |attributeElement|
+          return unless attributeElement.is_a?(Languages::AttributeData)
+          @attributes.push(attributeElement)
+        end
+      end
+
+      def add_method(pMethod)
+        return unless pMethod.is_a?(Languages::FunctionData)
+
+        @methods.push(pMethod)
+      end
+
+      def add_constructor(pConstructor)
+        return unless pConstructor.is_a?(Languages::FunctionData)
+
+        @constructors.push(pConstructor)
+      end
+  end
+```
+
+> Generally speaking, we can see all classes related with container data like
+a form to be filled by other methods. Actually, all the method's signature in
+the abstract container (it will be explained in the next section) returns one
+of the data types specified in container data.
+
+# Abstract  container
+
+> Abstract Container is a set of abstract class, whose the main objective it
+is keeping a common interface of methods to be overridden by any specific
+implementation. This interface is responsible for making the parser generic,
+by two reasons: any kind of language has its specific implementation of those
+methods, and state machine just calls those interfaces without knowing
+anything about any specific language (next section we talk about the state
+machine).
+
+![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/abstract_container_ruby.png "Abstract container with ruby")
+
+> As you can notice in the picture above, we have one abstract class for each
+kind of element related with oriented object or procedural language
+(attention, the image above is just a simplification of the real
+implementation). Each specific language has to implement their concrete
+classes based on those abstract classes, this is an important architectural
+decision, because we kept the method's signature but the implementation must
+be different for each kind of language. If you look it the picture above, you
+can see the specific classes for ruby, for example, the class "ClassRuby" has
+the specific implementation for extract class from source code. In the case of
+new parser, the process will be the same, for example, if we want to add Java
+parser we will have classes like "ClassJava", "MethodJava", and so forth.
+
+> Let's carefully look at the classes below, and understand how it works:
+
+![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/function_behaviour.png "Function Behaviour")
+
+> As you can see, the parent class only provides a set of method to be
+overridden by child classes. The class that inherit it, just focus on
+"how to extract" the information and filled it in the correct data structure.
+In the picture above, we have a "Construct" class and the concrete class
+"ConstructorRuby". If you take a look at "get_constructor" in a
+"ConstructorRuby", you will see a bunch of regex and code focused on the
+information's extraction. At the end of the execution of this method, it will
+return "nil" in the case of not find any constructor or an object of
+"FunctionData" (remember the container data, of the last section).
+
+> Finally, just for final study, let's take a very brief look at the code.
+See:
+
+```ruby
+ class Attribute
+
+    public
+
+      def get_attribute(pLine)
+        raise NotImplementedError
+      end
+
+    protected
+
+      def detect_attribute(pLine)
+        raise NotImplementedError
+      end
+
+      def remove_unnecessary_information(pString)
+        raise NotImplementedError
+      end
+
+      def prepare_final_string(line)
+        raise NotImplementedError
+      end
+
+      def handle_multiple_declaration_with_comma(pString)
+        raise NotImplementedError
+      end
+
+      def handle_multiple_declaration_with_equal(pString)
+        raise NotImplementedError
+      end
+
+      def handle_line_declaration(pString)
+        raise NotImplementedError
+      end
+
+  # Class
+  end
+  
+  ...
+  
+   class AttributeRuby < Languages::Ruby::VariableBehaviourRuby
+
+      public
+
+        def initialize
+          @log = @settings = Kuniri::Setting.create.log
+          @attributeList = []
+        end
+
+        def get_attribute(pLine)
+          result = detect_attribute(pLine)
+          return nil unless result
+
+          @log.write_log("Info: Prepare to get attribute.")
+
+          listOfAttributes = []
+
+          # Has comma? Split string by comma
+          result = remove_unnecessary_information(result)
+
+          # Separated by comma, equal or the common case
+          if result.scan(/,/).count >= 1
+            listOfAttributes = handle_multiple_declaration_with_comma(result)
+          elsif result.scan(/=/).count > 1
+            listOfAttributes = handle_multiple_declaration_with_equal(result)
+          else
+            listOfAttributes = handle_line_declaration(result)
+          end
+
+          return listOfAttributes
+        end
+
+    protected
+
+      # Override
+      def detect_attribute(pLine)
+        regexExp = /^\s*(?:@|attr_(?:accessor|read|write))(.*)$/
+        return nil unless pLine =~ regexExp
+        return pLine.scan(regexExp)[0].join("")
+      end
+
+      # Override
+      def remove_unnecessary_information(pString)
+        return pString.gsub!(/\(.*\)/,"") if pString =~ /\(.*\)/
+        return pString
+      end
+
+      # Override
+      def prepare_final_string(pString)
+        if pString =~ /\s+|:|@|=/
+          return pString.gsub!(/\s+|:|@|=/,"")
+        end
+        return pString
+      end
+
+      # Override
+      def handle_multiple_declaration_with_comma(pString)
+        listOfAttributes = []
+        pString = pString.split(",")
+        pString.each do |variable|
+          return nil if variable.scan(/=/).count > 1
+
+          variable = variable.scan(/.*=/).join("") if variable =~ /.*=/
+
+          return nil if variable =~ /\./
+
+          variable = prepare_final_string(variable)
+          attribute = Languages::AttributeData.new(variable)
+          listOfAttributes.push(attribute)
+        end
+
+        return listOfAttributes
+      end
+
+      # Override
+      def handle_multiple_declaration_with_equal(pString)
+        ... code ...
+      end
+
+      # Override
+      def handle_line_declaration(pString)
+        ... code ...
+      end
+
+    #Class
+    end
+```
+
+> The snippet of code above, illustrate how the implementation of any specific
+parser will look like. At the top, you can see the abstract class with method
+signatures and in the middle of the code you can see the specific
+implementation made of ruby.
+
+# State Machine
+
+> Kuniri's State Machine (SM), can be seen as the "motor" of the project. If
+you think about the last sections, you will see that all those parts are
+really important, however, they are not sufficient to make the parser works.
+The state machine is responsible for analysing each line, and verify which
+state is the next. Kuniri is flexible enough to have more then one state
+machine, however, if you need to write a parser for any language whose the
+paradigm is oriented object or procedural you don't have to care about new
+state machine because we already have it.
+
+> When we designed our SM, we tried to keep focus on making it simple and
+flexible. Before we talk about our implementation strategy, take a look at
+the modeled state machine of the project:
+
+![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/state_machine.png "State Machine")
+
+> Slow down, and relax... the image above can scare at the first time, but it
+is very simple. Basically, the image above describes how the parser works
+based on the inputs. For example, if the current line indicates that is a
+class, then the parser enter in this state and it can go only to states
+related with class (attributes, methods, etc.). Let's look more closer a
+small set of states, see the picture below:
+
+![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/state_machine_step.png "State Machine - Steps")
+
+> Our state machine always starts at the state of "idle", and based on the
+input it can go to many directions. Supposing the current line that we analyse
+has a class, for example, the current line is "class Xpto". Once the state
+machine detects the class, it changes from the state "idle" to "class", it
+means that we expect only elements related to class until we not reach the
+end of the "class". 
+
+> We recommend you to invest some minutes to try to understand the state
+machine described here. If you don't feel comfortable with this notation, we
+recommend you to take a read about state machine in Wikipedia. Let's take a
+look at the implementation of this state machine, see the picture below:
+
+![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/stateMachineAbstraction.png "Patter State applied to Kuniri")
+
+> To make the state machine described in the beginning of this section, we
+decided to use the state pattern. We have, one abstract class that keeps all
+the necessary methods to be used by child class, and we have one specific
+class for each state.
