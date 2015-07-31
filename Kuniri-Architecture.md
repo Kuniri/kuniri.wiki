@@ -15,7 +15,7 @@ standardized output. By this reason, we need a structure to centralize and
 abstract the information. The picture below, shows the set of classes
 responsible for building our data information:
 
-![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/container_data.png "Container Data")
+![alt text](https://github.com/kuniri/kuniri/wiki/images/container_data.png "Container Data")
 
 > The basic idea behind our data structure, it was search all common elements
 between many languages. The set of class above, gives an illustration of how
@@ -28,7 +28,7 @@ elements for all oriented object languages). This idea was modeled in the
 
 > To make more clear, let's take a closer look at class "Class".
 
-![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/classData.png "Class data")
+![alt text](https://github.com/kuniri/kuniri/wiki/images/classData.png "Class data")
 
 > This class inherited from BasicData, which have two basic attributes: name
 and visibility. Additionally, it has information about methods, constructors
@@ -91,7 +91,7 @@ methods, and state machine just calls those interfaces without knowing
 anything about any specific language (next section we talk about the state
 machine).
 
-![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/abstract_container_ruby.png "Abstract container with ruby")
+![alt text](https://github.com/kuniri/kuniri/wiki/images/abstract_container_ruby.png "Abstract container with ruby")
 
 > As you can notice in the picture above, we have one abstract class for each
 kind of element related with oriented object or procedural language
@@ -107,7 +107,7 @@ parser we will have classes like "ClassJava", "MethodJava", and so forth.
 
 > Let's carefully look at the classes below, and understand how it works:
 
-![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/function_behaviour.png "Function Behaviour")
+![alt text](https://github.com/kuniri/kuniri/wiki/images/function_behaviour.png "Function Behaviour")
 
 > As you can see, the parent class only provides a set of method to be
 overridden by child classes. The class that inherit it, just focus on
@@ -270,7 +270,7 @@ state machine because we already have it.
 flexible. Before we talk about our implementation strategy, take a look at
 the modeled state machine of the project:
 
-![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/state_machine.png "State Machine")
+![alt text](https://github.com/kuniri/kuniri/wiki/images/state_machine.png "State Machine")
 
 > Slow down, and relax... the image above can scare at the first time, but it
 is very simple. Basically, the image above describes how the parser works
@@ -279,7 +279,7 @@ class, then the parser enter in this state and it can go only to states
 related with class (attributes, methods, etc.). Let's look more closer a
 small set of states, see the picture below:
 
-![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/state_machine_step.png "State Machine - Steps")
+![alt text](https://github.com/kuniri/kuniri/wiki/images/state_machine_step.png "State Machine - Steps")
 
 > Our state machine always starts at the state of "idle", and based on the
 input it can go to many directions. Supposing the current line that we analyse
@@ -293,7 +293,7 @@ machine described here. If you don't feel comfortable with this notation, we
 recommend you to take a read about state machine in Wikipedia. Let's take a
 look at the implementation of this state machine, see the picture below:
 
-![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/stateMachineAbstraction.png "Patter State applied to Kuniri")
+![alt text](https://github.com/kuniri/kuniri/wiki/images/stateMachineAbstraction.png "Patter State applied to Kuniri")
 
 > To make the state machine described in the beginning of this section, we
 decided to use the state pattern. We have, one abstract class that keeps all

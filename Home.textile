@@ -1,6 +1,8 @@
+<img src="https://github.com/kuniri/kuniri/wiki/logo/256px/with_round_border.png" alt="Kuniri Icon" />
+
 Welcome to the kuniri wiki!
 
-<img align="right" src="https://github.com/rodrigosiqueira/kuniri/wiki/images/arrow_left.png" alt="See left" />
+<img align="right" src="https://github.com/kuniri/kuniri/wiki/images/arrow_left.png" alt="See left" />
 
 Here we are :smile:, in this place you can find any information about Kuniri 
 project. Here we have a dev and user documentation. Please, take a look at the

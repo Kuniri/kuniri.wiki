@@ -21,7 +21,7 @@ correct compression of those elements.
 
 ## Association
 
-![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/assotiation.png "Association")
+![alt text](https://github.com/kuniri/kuniri/wiki/images/assotiation.png "Association")
 
 > The figure above shows the association between two class. Look to the
 attribute "provider" in the class Product, basically, it keeps the reference
@@ -52,7 +52,7 @@ self, it means that parent objects can use the functionalities of the
 aggregation objects. In the aggregation, the object can have a lot of objects
 from another class by using an array.
 
-![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/aggregation.png "Aggregation")
+![alt text](https://github.com/kuniri/kuniri/wiki/images/aggregation.png "Aggregation")
 
 > Basket can have any kind of products, hence, we need to create one
 method for "aggregate" the products to the basket. The other methods in
@@ -100,7 +100,7 @@ memory, in other words, parent is responsible to create an object child
 and keep it inside. If the parent object is destroyed, the child will be
 destroyed together.
 
-![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/composition.png "Composition")
+![alt text](https://github.com/kuniri/kuniri/wiki/images/composition.png "Composition")
 
 > See the code below with the implementation:
 
@@ -162,7 +162,7 @@ behaviour, then you will feel like the new instances was created based on
 other classes. Actually, you know that we use the composition for create the
 idea of change class by the reference of many different objects.
 
-![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/state.png "State")
+![alt text](https://github.com/kuniri/kuniri/wiki/images/state.png "State")
 
 > The class diagram above, illustrates the structure of state pattern. The
 class Context, defines the interface of interest to clients, and maintains
@@ -184,7 +184,7 @@ as abstract and implemented by a subclass. This ensures that the algorithm
 structure still unchanged, even the subclasses provide parts of the
 implementation.
 
-![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/template.png "Template")
+![alt text](https://github.com/kuniri/kuniri/wiki/images/template.png "Template")
 
 The figure above illustrates the overview of template pattern. The
 AbstractClass, defines primitive operations that concrete subclasses define to
