@@ -1,4 +1,4 @@
-<img src="https://github.com/kuniri/kuniri/wiki/logo/256px/with_round_border.png" alt="Kuniri Icon" />
+<img src="https://github.com/kuniri/kuniri/wiki/logo/256px/with_round_border.png" alt="Kuniri Icon" alt="Kuniri" align="left"/>
 
 Welcome to the kuniri wiki!
 
