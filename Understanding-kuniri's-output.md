@@ -27,6 +27,7 @@ It will be translated to:
 #include <attribute_state.h>
 #include <libxml.h>
 ...
+```
 
 translated to:
 
@@ -36,3 +37,77 @@ translated to:
 ```
 
 > As you can see, the output will be the same.
+
+Summary:
+
+| Node name     | Parameters    | Description  |
+| ------------- |:-------------:|:------------:|
+| externRequirementData    | name          | Included file name |
+
+# Modules
+
+> Kuniri, can extract modules. See the example below:
+
+```ruby
+...
+module 'Languages'
+...
+```
+Translated to:
+
+```xml
+<moduleData name="Languages"/>
+```
+
+Summary:
+
+| Node name     | Parameters    | Description  |
+| ------------- |:-------------:| ------------:|
+| moduleData    | name          | Module's name |
+
+# Comments
+
+> kuniri is able to extract comments, associated with classes, methods, constructors, attributes, and global functions. See the example below:
+
+```ruby
+...
+# This class is able to...
+class Xpto
+end
+...
+```
+Translated to:
+
+```xml
+<classData name="Xpto" visibility="public">
+    <commentData text="This class is able to..."/>
+</classData>
+```
+
+> Python example:
+
+```python
+...
+# This class is able to...
+class Xpto
+    """
+    This class is able to...
+    """
+...
+```
+
+translated to:
+
+```xml
+<classData name="Xpto" visibility="public">
+    <commentData text="This class is able to..."/>
+</classData>
+```
+
+> Obs: At this moment, we only have ruby parser. However, as you can see in the xml output above the final result must be the same for anylanguage.
+
+Summary:
+
+| Node name     | Parameters    | Description  |
+| ------------- |:-------------:| ------------:|
+| commentData    | text          | Text comment |
