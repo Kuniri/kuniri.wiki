@@ -289,6 +289,15 @@ Summary:
 
 # Functions
 
+> Function follows the same behaviour of constructors in the final output, for more details read carefully the section about constructors.
+
+Summary:
+
+| Node name     | Parameters    | Description  |
+| ------------- |:-------------:|:------------:|
+| functionData | name          | Function name |
+|             | visibility    | By default, always 'global' |
+
 # Conditionals
 
 # Repetitions
