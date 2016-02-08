@@ -111,3 +111,72 @@ Summary:
 | Node name     | Parameters    | Description  |
 | ------------- |:-------------:| ------------:|
 | commentData    | text          | Text comment |
+
+# Classes
+
+> Classes it is another common feature provided for many languages. Consequently, kuniri is able to extract this kind of information too. See the example below:
+
+```ruby
+...
+class Xpto
+end
+...
+```
+
+translated to:
+
+```xml
+<classData name="Xpto" visibility="public">
+</classData>
+```
+
+> Inside classData we can have another kind of tags. Basically, it can has:
+* Inheritance
+* Attributes
+* Constructors
+* Methods
+
+Summary:
+
+| Node name     | Parameters    | Description  |
+| ------------- |:-------------:| ------------:|
+| classData    | name          | Class name |
+
+# Attributes
+
+> Attributes are always found inside classes, and it keeps the information about class attributes. See:
+
+```ruby
+...
+class Xpto
+  attr_read :path
+end
+...
+```
+
+translated to:
+
+```xml
+...
+<classData name="Xpto" visibility="public">
+  <attributeData name="path" visibility="public"/>
+</classData>
+...
+```
+
+Summary:
+
+| Node name     | Parameters    | Description  |
+| ------------- |:-------------:|:------------:|
+| attributeData | name          | Attribute name |
+|               | visibility    | Attribute visibility |
+
+# Constructors
+
+# Methods
+
+# Functions
+
+# Conditionals
+
+# Repetitions
