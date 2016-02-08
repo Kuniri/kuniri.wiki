@@ -5,6 +5,9 @@
 **Installation**
 * [[How to install]]
 
+**Output**
+* [[Understanding kuniri's output]]
+
 **Getting Started**
 * [[Commands]]
 
