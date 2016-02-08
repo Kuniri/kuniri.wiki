@@ -173,6 +173,35 @@ Summary:
 
 # Constructors
 
+> A constructor can be found inside classes, the general behaviour is really similar to method and functions. The only difference is the way as the name is assigned. See:
+
+```ruby
+...
+class Xpto
+  def initialize
+  end
+end
+...
+```
+
+Translated to:
+
+```xml
+...
+<classData name="Xpto" visibility="public">
+  <constructorData name="initialize" visibility="public">
+  </constructorData>
+</classData>
+...
+```
+
+Summary:
+
+| Node name     | Parameters    | Description  |
+| ------------- |:-------------:|:------------:|
+| constructorData | name          | Constructor name |
+|               | visibility    | Constructor visibility |
+
 # Methods
 
 # Functions
