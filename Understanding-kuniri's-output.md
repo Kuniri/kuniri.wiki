@@ -195,6 +195,47 @@ Translated to:
 ...
 ```
 
+> You can find inside constructor this kind of data:
+
+* Comments
+* Parameters
+* Conditionals
+* Repetitions
+
+> See the example below with a constructor with more elements:
+
+```ruby
+...
+  def initialize(pLine)
+    commentLine = []
+      if pLine =~ /^=begin(.*?)/
+        @flagMultipleLineComment = true
+      elsif pLine =~ /^=end/
+        @flagMultipleLineComment = false
+      end
+      unless @flagMultipleLineComment == true || pLine =~ /#(.*)/
+        return pLine.split(/;/)
+      end
+      commentLine << pLine
+  end
+...
+```
+
+Translated to:
+
+```xml
+...
+<constructorData name="initialize" visibility="public">
+  <commentData text="Puts every statement in a single line
+            @param pLine Line of the file to be analysed."/>
+  <parameterData name="pLine"/>
+  <if expression="pLine =~ /^=begin(.*?)/" level="0"/>
+  <elsif expression="pLine =~ /^=end/" level="0"/>
+  <unless expression="@flagMultipleLineComment == true || pLine =~ /#(.*)/" level="0"/>
+</constructorData>
+...
+```
+
 Summary:
 
 | Node name     | Parameters    | Description  |
@@ -203,6 +244,48 @@ Summary:
 |               | visibility    | Constructor visibility |
 
 # Methods
+
+> Essentially a method follows the same behaviour of constructors in the final output, for more details read carefully the section about constructors. See the simple code below to understand how the method are translated:
+
+
+```ruby
+...
+  def handle_semicolon(pLine)
+    commentLine = []
+      if pLine =~ /^=begin(.*?)/
+        @flagMultipleLineComment = true
+      elsif pLine =~ /^=end/
+        @flagMultipleLineComment = false
+      end
+      unless @flagMultipleLineComment == true || pLine =~ /#(.*)/
+        return pLine.split(/;/)
+      end
+      commentLine << pLine
+  end
+...
+```
+
+Translated to:
+
+```xml
+...
+<methodData name="handle_semicolon" visibility="public">
+  <commentData text="Puts every statement in a single line
+            @param pLine Line of the file to be analysed."/>
+  <parameterData name="pLine"/>
+  <if expression="pLine =~ /^=begin(.*?)/" level="0"/>
+  <elsif expression="pLine =~ /^=end/" level="0"/>
+  <unless expression="@flagMultipleLineComment == true || pLine =~ /#(.*)/" level="0"/>
+</methodData>
+...
+```
+
+Summary:
+
+| Node name     | Parameters    | Description  |
+| ------------- |:-------------:|:------------:|
+| methodData | name          | Method name |
+|            | visibility    | Method visibility |
 
 # Functions
 
