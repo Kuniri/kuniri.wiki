@@ -298,6 +298,42 @@ Summary:
 | functionData | name          | Function name |
 |             | visibility    | By default, always 'global' |
 
-# Conditionals
+# Conditionals and Repetition
 
-# Repetitions
+> Conditionals and repetitions, working together or alone. It is really common to find a combination of repetitions and loops in a block of code, and Kuniri handle this kind of situation with a level concept.
+
+> The idea behind "level concept" applied to loops and conditionals, it enumerates the nested elements from 0 to the last nested level. See the example below:
+
+```ruby
+def mixCoditionalAndRepetition
+
+  for level0 in 8..19 do
+    if level1 > 10
+      x = 20
+      while level2 do
+        k = 222
+        unless level3
+          until level4 < 20 do
+            puts "this is the end"
+          end
+        end
+      end
+    end
+  end
+
+end
+```
+
+It will be translated to:
+
+```xml
+<functionData name="mixCoditionalAndRepetition" visibility="public">
+  <for expression="level0 in 8..19" level="0"/>
+  <if expression="level1 &gt; 10" level="1"/>
+  <while expression="level2" level="2"/>
+  <unless expression="level3" level="3"/>
+  <until expression="level4 &lt; 20" level="4"/>
+</functionData>
+```
+
+> Notice the first level in a conditional or repetition is 0. If we have nested elements, the level is increased.
