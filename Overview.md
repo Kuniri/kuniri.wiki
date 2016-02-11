@@ -7,11 +7,7 @@
 
 ![alt text](https://github.com/rodrigosiqueira/kuniri/wiki/images/overview.png "Overview")
 
-> The picture illustrates the main idea of Kuniri, we have different paradigms
-and languages which can be fitted in a single point. After combining
-everything, it produces a standardized output.
+> The picture illustrates the main idea of Kuniri, we have different paradigms and languages which can be fitted in a single point. After combining everything, it's produced a standardized output.
 
-> We believe that many tools can be constructed using Kuniri as a base. For
-example, any tool for extract code metrics could use our parser for achieving
-many different languages.
+> We believe that many tools can be constructed using Kuniri as a base. For example, any tool for metric extracting could use our parser for  achieving many different languages.
 
