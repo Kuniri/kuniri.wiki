@@ -71,14 +71,11 @@ end
 
 ## Composition
 
-> In composition, the parent object really have the child object in the
-memory, in other words, parent is responsible to create an object child
-and keep it inside. If the parent object is destroyed, the child will be
-destroyed together.
+> Composition, the parent object really has a child object in the memory, in other words, the parent is responsible for creating an object and use it to compose itself. If the parent object is destroyed, the "compound" objects will be destroyed together.
 
 ![alt text](https://github.com/kuniri/kuniri/wiki/images/composition.png "Composition")
 
-> See the code below with the implementation:
+> See the code below with:
 
 
 ```ruby
@@ -115,8 +112,7 @@ class Provider
 end
 ```
 
-> Notice in the code above, that "Provider" is responsible for create an
-instance of "Contact".
+> Notice in the code above, that "Provider" is responsible for creating an instance of "Contact".
 
 # Design Patterns
 
