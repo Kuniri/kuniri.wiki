@@ -8,7 +8,7 @@
 
 ## Association
 
-![alt text](https://github.com/kuniri/kuniri/wiki/images/assotiation.png "Association")
+<img src="https://github.com/kuniri/kuniri/wiki/images/assotiation.png" alt="Association" align="center"/>
 
 > The figure above shows the association between two classes. Look to the attribute "provider" in class Product, basically, it keeps the reference in the memory where we can find another object which we can use their methods and attributes. When we think in code, the common way to implement an association it is by having one object as attribute of the others. The code below shows the implementation of the association:
 
@@ -29,16 +29,11 @@ end
 
 ## Aggregation
 
-> The idea behind of the aggregation is making an extern object as part of it
-self, it means that parent objects can use the functionalities of the
-aggregation objects. In the aggregation, the object can have a lot of objects
-from another class by using an array.
+> The idea behind of aggregation consisting of make an external object as part of itself. It means that parent objects can use the functionalities of the aggregation objects. In the aggregation, the object can have a lot of objects of another class by using an array.
 
 ![alt text](https://github.com/kuniri/kuniri/wiki/images/aggregation.png "Aggregation")
 
-> Basket can have any kind of products, hence, we need to create one
-method for "aggregate" the products to the basket. The other methods in
-basket, using the products added. See the code bellow with the implementation.
+> The Basket can have any kind of products, hence, we need to create one method for "aggregate" the products to the basket. The other methods in basket, use product object added. See the code below with the implementation.
 
 ```ruby
 class Product
@@ -72,8 +67,7 @@ class Basket
 end
 ```
 
-> Notice that "basket" never creates an object of "Product", it just use it.
-Finally, if basket is destroyed, all products still in the memory.
+> Notice that "basket" never creates an object of "Product", it just uses it. Likewise, if the basket is destroyed, all objects still will remain in the memory.
 
 ## Composition
 
