@@ -10,14 +10,5 @@
 
 ## When Kuniri became a parser
 
-> After many lines of coding, I decided to show my work to my friends. When I
-explained my idea to my friend [Gustavo Jaruga](https://github.com/GustJc), he
-really liked it and gave me thousands of nice ideas. After some weeks, me and
-him had many discussions about Kuniri's architecture, and  he became a
-co-author of Kuniri. When we have seen our first results, we decided to share
-it with professor Paulo Meirelles, and he said to us: "How about trying to,
-write a parser to be used in the [analyso project](https://github.com/analizo)?
-You already have it in your Kuniri project.". After his comment, we just
-considered it, and changed the focus of the project. We decided to create a
-generic parser, and make the UML extraction a different tool.
+> After many lines of coding, I decided to show my work to my friends. When I explained my idea to my friend [Gustavo Jaruga](https://github.com/GustJc), he really liked it and shared with me thousands of nice ideas. After some weeks, me and him had many discussions about Kuniri's architecture, and  he became a kuniri co-author. When we have seen our first results, we decided to share it with professor Paulo Meirelles, and he said to us: "How about trying to write a parser to be used in the [analyso project](https://github.com/analizo)? You already have it in your Kuniri project.". After his comment, we just considered it, and changed the focus of the project. We decided to create a generic parser, and make the UML extraction a different tool.
 
