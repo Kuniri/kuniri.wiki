@@ -1,34 +1,16 @@
-> The main goal of this section is to provide the required knowledge for
-understand next section and help you to take advantage of this documentation.
-Maybe you already know all the subject here, in this case, do NOT skip this
-section, just take a fast look.
-
+> The main goal of this section is to provide the required knowledge for understanding the following sections and help you to take advantage of this documentation. Maybe you already know all the subject here, in this case, do NOT skip this section, just take a fast look.
 
 # UML and the relationship with code
 
-> Since I started my studies in software engineering, I noticed that many
-people know how to create class diagram, but just a few people really
-understand how to translate that notation to real code. I had this same
-problem, since the day that I have read the book "PHP: Programming with
-Oriented Object" written by Pablo Dall`Oglio. In the chapter two of this
-book, the author made a great review about PHP with UML, and he explained the
-each element of class diagram and the meaning of those elements in code.
+> Since I started my studies in software engineering, I noticed that many people know how to create class diagram, but just a few people really understand how to translate it real code (I had this same problem). One day I found a book called "PHP: Programming with Oriented Object" written by Pablo Dall`Oglio. In the chapter two of this book, the author made a great revision about PHP with UML, and he explained each element of class diagram and the meaning of those elements in the code.
 
-> I will NOT focus on the obvious element of class diagram, I will focus only
-on three of them: association, composition, and aggregation. I chose those
-elements, because of the constant misunderstood and the importance of the
-correct compression of those elements.
+> I will NOT focus on the obvious element of a class diagram, I will focus only on three of them: association, composition, and aggregation. I have chosen those elements, because people constantly misunderstood these concepts. Finally, it is important to correctly comprehend of those elements.
 
 ## Association
 
 ![alt text](https://github.com/kuniri/kuniri/wiki/images/assotiation.png "Association")
 
-> The figure above shows the association between two class. Look to the
-attribute "provider" in the class Product, basically, it keeps the reference
-in the memory where we can find another object which we can use their methods
-and attributes. When we think in code, the common way to implement an
-association it is by have one object as attribute of the others. The code
-below shows the implementation of the association:
+> The figure above shows the association between two classes. Look to the attribute "provider" in class Product, basically, it keeps the reference in the memory where we can find another object which we can use their methods and attributes. When we think in code, the common way to implement an association it is by having one object as attribute of the others. The code below shows the implementation of the association:
 
 ```ruby
 class Provider
