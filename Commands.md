@@ -1,6 +1,6 @@
 > Command line is the practical and easy way to use kuniri. See below the descriptions:
 
-* -h : It shows all command already available
+* -h : It shows all available command: 
 
 ```
 kuniri -h
@@ -12,7 +12,7 @@ kuniri -h
 kuniri -v
 ```
 
-* -e [file_name_output] : Create one single XML with all code.
+* -e [file_name_output] : Indicates a file configuration for kuniri read
 
 ```
 kuniri -e your_output.xml
@@ -22,11 +22,11 @@ kuniri -e your_output.xml
 
 > See the command below:
 
-```
+```sh
 kuniri path/to/your/source/code -o path/to/kuniri/output -l ruby
 ```
 
-* First parameter is the source code path or the target folder.
+* First parameter is the source code path or target folder.
 * ***-o***: means ***"output"***, in other worlds, place output in the specified path.
 * ***-l***: indicate which kind of language your project is.
 
