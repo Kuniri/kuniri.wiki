@@ -130,22 +130,8 @@ end
 
 ## Template Method
 
-> Define the skeleton of an algorithm in an operation, deferring some steps to
-subclasses. Template Method lets subclasses redefine certain steps of an
-algorithm without changing the algorithm's structure. Basically, this pattern
-are based on the creation of template for one algorithm. Those templates are
-a simple templates, or more deeply, it is one method which define one
-algorithm like a sequence of steps. One or more of those steps can be defined
-as abstract and implemented by a subclass. This ensures that the algorithm
-structure still unchanged, even the subclasses provide parts of the
-implementation.
+> Define the skeleton of an algorithm in an operation, postpone some steps to subclasses. Template Method lets subclasses redefine certain steps of an algorithm without changing the algorithm's structure. Basically, this pattern are based on the creation of template for one algorithm. Those templates are simple, or more deeply, it is one method which define one algorithm like a sequence of steps. One or more of those steps can be defined as abstract and implemented by a subclass. This ensures that the algorithm structure still unchanged, even the subclasses provide parts of the implementation.
 
 ![alt text](https://github.com/kuniri/kuniri/wiki/images/template.png "Template")
 
-The figure above illustrates the overview of template pattern. The
-AbstractClass, defines primitive operations that concrete subclasses define to
-implement steps of an algorithm. Implements a template method defining the
-skeleton of an algorithm. The template method calls primitive operations as
-well as operations defined in AbstracClass or those of other objects. Finally,
-ConcreteClass implements the primitive operations to carry out
-subclass-specific steps of the algorithm.
+The figure above illustrates the overview of template pattern. The AbstractClass, defines primitive operations, which concrete subclasses define to implement steps of an algorithm. Implements a template method defining the skeleton of an algorithm. The template method calls primitive operations as well as operations defined in AbstracClass or those of other objects. Finally, ConcreteClass implements the primitive operations to carry out subclass-specific steps of the algorithm.
