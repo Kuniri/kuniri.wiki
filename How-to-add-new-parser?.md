@@ -1,23 +1,17 @@
-> As explained in the architectural section, if you want to add a new parser
-you just have to create one class per abstract class in the package abstract
-container. For make clear, we will show step by step (if you are hurry, go to the last section).
+> As explained in the architectural section, if you want to add a new parser you have to create one concrete class per abstract class inside the package abstract container. To make it clear, we will show step by step (if you are in a hurry, go to the last section).
 
 # Create folder on the correct place
 
-> Your first step, is go to lib/kuniri/language/ and create one folder there
-for the language which you want to write a parser. Example:
+> Firstly, go to lib/kuniri/language/ and creates one folder with the language name which you want to write a parser. Example:
 
 ```
 cd lib/kuniri/language/
-mkdir lib/kuniri/language/java
+mkdir lib/kuniri/language/[languageName]
 ```
 
 # Create specific files
 
-> Secondly, you have to create one file for each element that your parser have.
-For example, in the case of Java we have: attributes, classes, constructors,
-methods, etc. We have a specific way to give a name to your files, you have
-to follow this rule: [element]_[language_name].rb . See below the example:
+> Secondly, you have to create one file for each element that your parser have and make it inherit from the abstract element. For example, in the case of Java we have: attributes, classes, constructors, methods, etc. So, you have to create one file called attributeJava, classJava, etc. We have a specific way to give a name to our files, you have to follow this rule: [element]_[language_name].rb . See below the example:
 
 ```
 cd lib/kuniri/language/java/
