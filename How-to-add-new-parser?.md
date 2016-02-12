@@ -1,6 +1,6 @@
 > As explained in the architectural section, if you want to add a new parser
 you just have to create one class per abstract class in the package abstract
-container. For make clear, we will show step by step.
+container. For make clear, we will show step by step (if you are hurry, go to the last section).
 
 # Create folder on the correct place
 
@@ -116,14 +116,20 @@ spec/language/[Language name]. We strongly recommend you to create some
 samples of code for use in your tests, the correct place to add it is in
 spec/samples.
 
-# One shortcut (Not work yet)
+# One shortcut
 
 > We have a simple shortcut, for create all files described above. :smile:
 All you have to do is type:
 
 ```
-rake createparser [languageName]
+rake parser:create [languageName]
 ```
 
-> This command will create all folder, files, and test that you will need.
+> This command will create all required folder, and files.
 Then you just have to focus on code.
+
+> If you want to remove an parse, just type:
+
+```
+rake parser:remove [languageName]
+```
