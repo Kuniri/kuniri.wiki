@@ -116,33 +116,17 @@ end
 
 # Design Patterns
 
-> Kuniri uses a set of design patterns, before we introduce our architecture,
-we believe that is a good idea to introduce the basic concepts behind the
-patterns used by this project. Basically, we will show here three main
-patterns used in the project: State, Template Method, and Strategy. All the
-explanations used here, are based on the book "Design Pattern, Element of
-Reusable Object-Oriented Software - GoF".
+> Kuniri uses a set of design patterns, before we introduce our architecture, we believe that's a good idea for introducing the basics concepts behind the patterns applied by this project. Basically, we will show here three main patterns used in the project: State, Template Method, and Strategy. All the explanations used here, are based on the book "Design Pattern, Element of Reusable Object-Oriented Software - GoF".
 
 ## State
 
-> "This pattern allow an object to change its behaviour when its internal state
-changes. The object will appear to change its class.". This pattern encapsulate
-the states in a separated classes, and delegates the tasks to the objects that
-represents the current state, we know that the behaviour changes with the
-internal state. Finally, if an object which you use can totally change their
-behaviour, then you will feel like the new instances was created based on
-other classes. Actually, you know that we use the composition for create the
-idea of change class by the reference of many different objects.
+> "This pattern allows an object to change its behaviour when its internal state changes. The object will appear to change its class.". This pattern encapsulates the states on a separate class, and delegating tasks to the objects that represents the current state (we know the behaviour changes with the internal state). If an object used by you can totally change their behaviour, you will feel like the new instances was created based on other classes. Actually, we use the composition to create the idea of change class by the reference of many different objects.
 
 ![alt text](https://github.com/kuniri/kuniri/wiki/images/state.png "State")
 
-> The class diagram above, illustrates the structure of state pattern. The
-class Context, defines the interface of interest to clients, and maintains
-an instance of a ConcreteState subclass that defines the current state.
+> The class diagram above, illustrates the structure of state pattern. The class Context, defines the interface of interest to clients, and maintains an instance of a ConcreteState subclass that defines the current state.
 
-> The State class, defines an interface for encapsulating the behaviour
-associated with a particular state of the Context. Finally, ConcreteState
-subclasses implements a behaviour associated with a state of the Context.
+> The State class, defines an interface for encapsulating the behaviour associated with a particular state of the Context. Finally, ConcreteState subclasses implement a behaviour associated with a state of the Context.
 
 ## Template Method
 
