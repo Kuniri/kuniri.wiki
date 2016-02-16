@@ -7,16 +7,13 @@
 
 ![alt text](https://github.com/kuniri/kuniri/wiki/images/container_data.png "Container Data")
 
-> The basic idea behind our data structure, it was based on finding all common elements between different languages. The set of classes above, gives an overview of how we have built it. If you think about "classes", what kind of element you can find inside it? Essentially, you can find: attributes, constructors, and methods (I know, that you can find other things, however, those are the basic elements for all oriented object languages). This idea was modeled in the "Container Data", look carefully at the image above and then go to "language/container_data" to inspect the code.
+> The basic idea behind our data structure, it was based on finding all common elements between different languages. The set of classes above, gives an overview of how we have built it. For example, think about "classes", what kind of element it is possible to find inside it? Essentially, you can find: attributes, constructors, and methods (obviously we can find another kind of elements, however, we are interested on common elements not the exceptions). "Data container" represents this model, look carefully at the image above and then go to "language/container_data" to inspect the code.
 
-> To make more clear, let's take a closer look at class "Class".
+> To make clear, let's take a look at class "ClassData".
 
 ![alt text](https://github.com/kuniri/kuniri/wiki/images/classData.png "Class data")
 
-> This class inherited from BasicData, which have two basic attributes: name
-and visibility. Additionally, it has information about methods, constructors
-and attributes. We tried to keep all code related to data, as much simple as
-possible. See the piece of code below:
+> This class inherit from "BasicData", which have two basic attributes: name and visibility. Additionally, it  has information about methods, constructors and attributes. We tried to keep all code related to data, as simple as possible. See the piece of code below:
 
 ```ruby
  ...
@@ -59,10 +56,7 @@ possible. See the piece of code below:
   end
 ```
 
-> Generally speaking, we can see all classes related with container data like
-a form to be filled by other methods. Actually, all the method's signature in
-the abstract container (it will be explained in the next section) returns one
-of the data types specified in container data.
+> Generally speaking, we can see all classes related to the data container as a form to be filled by other methods. Actually, all method's signature in the abstract container (it will be explained in the next section) returns one of the data types specified in data container .
 
 # Abstract  container
 
