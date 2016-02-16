@@ -207,45 +207,20 @@ See:
 
 # State Machine
 
-> Kuniri's State Machine (SM), can be seen as the "motor" of the project. If
-you think about the last sections, you will see that all those parts are
-really important, however, they are not sufficient to make the parser works.
-The state machine is responsible for analysing each line, and verify which
-state is the next. Kuniri is flexible enough to have more then one state
-machine, however, if you need to write a parser for any language whose the
-paradigm is oriented object or procedural you don't have to care about new
-state machine because we already have it.
+> Kuniri's State Machine (SM), it is the "motor/heart" of the project. If you think about the last sections, you will see that all those parts are really important, however, they are not sufficient to make the parser works. The state machine is responsible for analysing each line, and verify which state is the next. Kuniri is flexible enough to have more than one state machine, it means you can have any kind of languages supported by our project (you just have to work on a new state machine). Currently, we have a state machine for handling oriented object and procedural paradigm.
 
-> When we designed our SM, we tried to keep focus on making it simple and
-flexible. Before we talk about our implementation strategy, take a look at
-the modeled state machine of the project:
+> When we designed our SM, we tried to keep focuses on making it simple and flexible. Before we talk about our strategy, take a look at the modeled state machine of the project:
 
 ![alt text](https://github.com/kuniri/kuniri/wiki/images/state_machine.png "State Machine")
 
-> Slow down, and relax... the image above can scare at the first time, but it
-is very simple. Basically, the image above describes how the parser works
-based on the inputs. For example, if the current line indicates that is a
-class, then the parser enter in this state and it can go only to states
-related with class (attributes, methods, etc.). Let's look more closer a
-small set of states, see the picture below:
+> Slow down, and relax... the image above can scare at the first glance, but it is very simple to understand. Basically, the above image describes how our parser works based on the inputs. For example, if the current line indicates that is a class, then the parser enter in this state and it can go only to states related to class (attributes, methods, etc.). Let's look more closely a small set of states, see the picture below:
 
 ![alt text](https://github.com/kuniri/kuniri/wiki/images/state_machine_step.png "State Machine - Steps")
 
-> Our state machine always starts at the state of "idle", and based on the
-input it can go to many directions. Supposing the current line that we analyse
-has a class, for example, the current line is "class Xpto". Once the state
-machine detects the class, it changes from the state "idle" to "class", it
-means that we expect only elements related to class until we not reach the
-end of the "class". 
+> Our state machine always starts at the "idle" state, and based on the input, it can go in many directions. Supposing the current line which kuniri analyses it is a class, for example, the current line it is "class Xpto". Once the state machine detects the class, it changes from "idle" to "class" state, it means we are expecting only elements related to class until we don't reach the end of the "class". 
 
-> We recommend you to invest some minutes to try to understand the state
-machine described here. If you don't feel comfortable with this notation, we
-recommend you to take a read about state machine in Wikipedia. Let's take a
-look at the implementation of this state machine, see the picture below:
+> We recommend you to invest some minutes to try to understand the state machine described here. If you don't feel comfortable with this notation, we recommend you to take a read about state machine in Wikipedia. Let's take a look at the implementation of this state machine, see the picture below:
 
 ![alt text](https://github.com/kuniri/kuniri/wiki/images/stateMachineAbstraction.png "Patter State applied to Kuniri")
 
-> To make the state machine described in the beginning of this section, we
-decided to use the state pattern. We have, one abstract class that keeps all
-the necessary methods to be used by child class, and we have one specific
-class for each state.
+> To make the state machine described in the beginning of this section, we decided to use the state pattern. We have, one abstract class that keeps all the necessary methods to be used by child class, and we have one specific class for each state.
