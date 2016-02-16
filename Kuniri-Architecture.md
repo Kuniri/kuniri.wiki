@@ -60,41 +60,17 @@
 
 # Abstract  container
 
-> Abstract Container is a set of abstract class, whose the main objective it
-is keeping a common interface of methods to be overridden by any specific
-implementation. This interface is responsible for making the parser generic,
-by two reasons: any kind of language has its specific implementation of those
-methods, and state machine just calls those interfaces without knowing
-anything about any specific language (next section we talk about the state
-machine).
+> Abstract Container is a set of abstract classes, whose the main objective it is providing a common interface of methods to be overridden by any specific implementation. This interface is responsible for making our parser generic. Firstly, because any kind of language has its specific implementation of those methods. Secondly, because our state machine uses those methods to change their state without knowing anything about specific language (next section we talk about the state machine).
 
 ![alt text](https://github.com/kuniri/kuniri/wiki/images/abstract_container_ruby.png "Abstract container with ruby")
 
-> As you can notice in the picture above, we have one abstract class for each
-kind of element related with oriented object or procedural language
-(attention, the image above is just a simplification of the real
-implementation). Each specific language has to implement their concrete
-classes based on those abstract classes, this is an important architectural
-decision, because we kept the method's signature but the implementation must
-be different for each kind of language. If you look it the picture above, you
-can see the specific classes for ruby, for example, the class "ClassRuby" has
-the specific implementation for extract class from source code. In the case of
-new parser, the process will be the same, for example, if we want to add Java
-parser we will have classes like "ClassJava", "MethodJava", and so forth.
+> As you can notice in the picture above, we have one abstract class for each kind of element related to oriented object or procedural language (attention, this image is a simplification of the real  implementation). Each new language added to kuniri, have to implement their concrete classes based on those abstract classes. This is an important architectural decision, because we kept the method's signature for all kinds of languages and delegate the implementation. If you look to in the picture above, you can see specific classes for ruby, for example, the class "ClassRuby" has the specific implementation for extract ruby classes from source code. In the case of new parser, the process will be the same, for example, if we want to add Java parser, you will create a class called "ClassJava" inheriting from "Class".
 
 > Let's carefully look at the classes below, and understand how it works:
 
 ![alt text](https://github.com/kuniri/kuniri/wiki/images/function_behaviour.png "Function Behaviour")
 
-> As you can see, the parent class only provides a set of method to be
-overridden by child classes. The class that inherit it, just focus on
-"how to extract" the information and filled it in the correct data structure.
-In the picture above, we have a "Construct" class and the concrete class
-"ConstructorRuby". If you take a look at "get_constructor" in a
-"ConstructorRuby", you will see a bunch of regex and code focused on the
-information's extraction. At the end of the execution of this method, it will
-return "nil" in the case of not find any constructor or an object of
-"FunctionData" (remember the container data, of the last section).
+> As you can see, the parent class only provides a set of methods to be overridden by child classes. The class that inherit it, just focuses on "how to extract" the information and filled it in the correct data structure. In the picture above, we have a "Construct" class and the concrete class "ConstructorRuby". If you take a look at "get_constructor" in a "ConstructorRuby", you will see a bunch of regex and code focused on information extraction. At the end of the execution of this method, it will return "nil" in the case of not find any constructor or an object of "FunctionData" (remember the container data, of the last section).
 
 > Finally, just for final study, let's take a very brief look at the code.
 See:
@@ -227,10 +203,7 @@ See:
     end
 ```
 
-> The snippet of code above, illustrate how the implementation of any specific
-parser will look like. At the top, you can see the abstract class with method
-signatures and in the middle of the code you can see the specific
-implementation made of ruby.
+> The snippet of code above, illustrates how the implementation of any specific parse will looks like. At the top, you can see the abstract class with method signatures and in the middle of the code you can see the specific implementation made of ruby.
 
 # State Machine
 
