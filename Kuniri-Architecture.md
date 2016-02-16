@@ -3,18 +3,11 @@
 
 # Container data
 
-> As the point of view of architecture, our main goal it was to create a generic interface which can be easily added new languages under Kuniri, and converge it to a standardized output. By this reason, we need a structure to centralize and abstract the information. The picture below, shows the set of classes responsible for building our data information:
+> As the point of view of architecture, our main goal it was to create a generic interface which can be easily added new languages under Kuniri, and converge it to a standardized output. In this sense, we divided kuniri's architecture into three main parts: data container, abstract container, and state machine. The picture below, shows the set of classes responsible for building our data information:
 
 ![alt text](https://github.com/kuniri/kuniri/wiki/images/container_data.png "Container Data")
 
-> The basic idea behind our data structure, it was search all common elements
-between many languages. The set of class above, gives an illustration of how
-we have built it. If you think about "classes", what kind of element you can
-find inside it? Essentially, you can find: attributes, constructors, and
-methods (I know, that you can find other things, however, those are the basic
-elements for all oriented object languages). This idea was modeled in the
-"Container Data", look carefully at the image above and then go to
-"language/container_data" to inspect the code.
+> The basic idea behind our data structure, it was based on finding all common elements between different languages. The set of classes above, gives an overview of how we have built it. If you think about "classes", what kind of element you can find inside it? Essentially, you can find: attributes, constructors, and methods (I know, that you can find other things, however, those are the basic elements for all oriented object languages). This idea was modeled in the "Container Data", look carefully at the image above and then go to "language/container_data" to inspect the code.
 
 > To make more clear, let's take a closer look at class "Class".
 
