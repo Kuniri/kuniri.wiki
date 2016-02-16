@@ -1,19 +1,9 @@
 
-> This section is focused on Kuniri architecture, our main objective here is
-make you comfortable enough to understand the way that our classes are related
-to each other. We are NOT interested on code details here, instead of it, we
-want to make you feel comfortable with the project and reduce the learning
-curve of understanding the code. We divided this section based on Kuniri
-modules, and at the end, we have a fast discussion about our architecture
-philosophy. :smile:
+> This section focuses on Kuniri's architecture, our main objective, it is making you comfortable enough to understand the way which our classes are related. We are NOT interested on code details in this section, instead of it, we want to make you comfortable with the project and reduce the learning curve to understand the code. We divided this section based on Kuniri's modules, and at the end, we have a fast discussion about our architecture philosophy. :smile:
 
 # Container data
 
-> Our main goal with Kuniri was to create a generic scheme of a parser
-interface to easily accept many different languages, and converge it to a
-standardized output. By this reason, we need a structure to centralize and
-abstract the information. The picture below, shows the set of classes
-responsible for building our data information:
+> As the point of view of architecture, our main goal it was to create a generic interface which can be easily added new languages under Kuniri, and converge it to a standardized output. By this reason, we need a structure to centralize and abstract the information. The picture below, shows the set of classes responsible for building our data information:
 
 ![alt text](https://github.com/kuniri/kuniri/wiki/images/container_data.png "Container Data")
 
