@@ -1,4 +1,4 @@
-> Command line is the practical and easy way to use kuniri. See below the descriptions:
+> Command line is the practical and easy way to use kuniri. See below the descrip:
 
 * -h : It shows all available command: 
 
