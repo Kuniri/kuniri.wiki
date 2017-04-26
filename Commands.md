@@ -47,7 +47,7 @@ kuniri -V
 > See the command below:
 
 ```sh
-kuniri path/to/your/source/code -o path/to/kuniri/output -l ruby
+kuniri path/to/your/source/code
 ```
 
 * First parameter is the source code path or target folder.
@@ -60,6 +60,7 @@ kuniri path/to/your/source/code -o path/to/kuniri/output -l ruby
 | ------------- |:-------------:|
 | ```-o``` | Output |
 | ```-l``` | Laguage type |
-| ```-e``` | Configuration file |
+| ```-v``` | Verbose |
+| ```-V``` | Very-Verbose |
 | ```-h``` | Help |
-| ```-v``` | Version |
+| ```--version``` | Version |
