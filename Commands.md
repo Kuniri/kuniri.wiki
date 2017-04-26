@@ -18,7 +18,7 @@ kuniri --version
 kuniri -l LANG
 ```
 
-* -O, --optimization 1,2,3: Use this number for optimization analysis. The default is 1  
+* -O, --optimization 1,2,3: Use this number for optimize current analysis. The default is 1  
 
 ```
 kuniri -O 1|2|3
