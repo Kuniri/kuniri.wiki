@@ -1,21 +1,45 @@
-> Command line is the practical and easy way to use kuniri. See below the descrip:
+> Command line is the practical and easy way to use kuniri. See below the descriptions:
 
-* -h : It shows all available command: 
+* -h, --help : It shows all available command: 
 
 ```
 kuniri -h
 ```
 
-* -v : Shows Kuniri version
+* --version : Shows Kuniri version
+
+```
+kuniri --version
+```
+
+* -l, --language LANG: Use this LANG for current analysis. The default is 'ruby'  
+
+```
+kuniri -l LANG
+```
+
+* -O, --optimization 1,2,3: Use this number for optimization analysis. The default is 1  
+
+```
+kuniri -O 1|2|3
+```
+
+* -o, --output PATH: Use this PATH to write output of current analysis. The default is ./outputKuniri/ to folder analysis and outputKuniri.xml to single file analysis  
+
+```
+kuniri -o PATH
+```
+
+* -v, --verbose: Make output verbose, use Logger::INFO level
 
 ```
 kuniri -v
 ```
 
-* -e [file_name_output] : Indicates a file configuration for kuniri read
+* -V, --very-verbose: Make output very verbose, use Logger::DEBUG level
 
 ```
-kuniri -e your_output.xml
+kuniri -V
 ```
 
 # Parse a simple file or the entire folder
